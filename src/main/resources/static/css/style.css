@@ -1,0 +1,28 @@
+body {
+    background: #f4f7fb;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.portal-card {
+    border-radius: 18px;
+    border: none;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    transition: 0.2s;
+}
+
+.portal-card:hover {
+    transform: translateY(-4px);
+}
+
+.page-title {
+    font-weight: 800;
+    color: #0d6efd;
+}
+
+.navbar-brand {
+    font-weight: 700;
+}
+
+.btn {
+    border-radius: 10px;
+}

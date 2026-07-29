@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Create Student Post</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-primary">
+<div class="container">
+<span class="navbar-brand">Create Student Post</span>
+<a href="/student-dashboard" class="btn btn-light">Back</a>
+</div>
+</nav>
+
+<div class="container mt-4">
+<div class="card shadow p-4 mx-auto" style="max-width:700px;">
+
+<h3 class="text-center mb-4">Add Portfolio Post</h3>
+
+<input id="title" class="form-control mb-3" placeholder="Post Title">
+
+<textarea id="description" class="form-control mb-3" placeholder="Post Description"></textarea>
+
+<select id="postType" class="form-control mb-3">
+<option value="">Select Post Type</option>
+<option>Photo</option>
+<option>PNG Image</option>
+<option>PDF</option>
+<option>Video</option>
+<option>Audio</option>
+<option>Certificate</option>
+<option>Project Report</option>
+</select>
+
+<input id="file" type="file" class="form-control mb-3"
+accept="image/png,image/jpeg,application/pdf,video/*,audio/*">
+
+<button onclick="savePost()" class="btn btn-success w-100">Save Post</button>
+
+<p id="msg" class="fw-bold text-center mt-3"></p>
+
+</div>
+</div>
+
+<script>
+function savePost(){
+
+let title=document.getElementById("title").value.trim();
+let description=document.getElementById("description").value.trim();
+let postType=document.getElementById("postType").value;
+let file=document.getElementById("file").files[0];
+
+if(title=="" || description=="" || postType==""){
+document.getElementById("msg").style.color="red";
+document.getElementById("msg").innerText="Please fill all fields.";
+return;
+}
+
+let posts=JSON.parse(localStorage.getItem("studentPosts")) || [];
+
+posts.push({
+title:title,
+description:description,
+postType:postType,
+fileName:file ? file.name : "No file selected",
+date:new Date().toLocaleDateString()
+});
+
+localStorage.setItem("studentPosts", JSON.stringify(posts));
+
+document.getElementById("msg").style.color="green";
+document.getElementById("msg").innerText="Post saved successfully!";
+
+setTimeout(function(){
+window.location.href="/my-posts";
+},800);
+}
+</script>
+
+</body>
+</html>

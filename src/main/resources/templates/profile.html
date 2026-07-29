@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Profile</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<style>
+.profile-card{ min-height: 720px; }
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-primary">
+<div class="container">
+<span class="navbar-brand">Student Profile & Portfolio</span>
+<a href="/student-dashboard" class="btn btn-light">Back</a>
+</div>
+</nav>
+
+<div class="container mt-4">
+<h2 class="page-title text-center mb-4">Complete Your Profile</h2>
+
+<div class="row g-4 align-items-stretch">
+
+<div class="col-md-6">
+<div class="card portal-card profile-card p-4">
+<h4 class="mb-3">Personal & Academic Details</h4>
+
+<input id="studentId" class="form-control mb-3" placeholder="Student ID" value="1">
+<input id="address" class="form-control mb-3" placeholder="Address">
+<input id="state" class="form-control mb-3" placeholder="State">
+<input id="country" class="form-control mb-3" placeholder="Country">
+<input id="aadhaarNumber" class="form-control mb-3" placeholder="Aadhaar Number">
+<input id="panNumber" class="form-control mb-3" placeholder="PAN Number">
+<input id="education" class="form-control mb-3" placeholder="Education">
+<input id="skills" class="form-control mb-3" placeholder="Skills">
+<textarea id="description" class="form-control mb-3" placeholder="About Me"></textarea>
+<input class="form-control mb-3" placeholder="GitHub Link">
+<input class="form-control mb-3" placeholder="LinkedIn Link">
+
+<button onclick="saveProfile()" class="btn btn-primary w-100 mt-auto">Save / Update Profile</button>
+<p id="message" class="fw-bold mt-3"></p>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="card portal-card profile-card p-4">
+<h4 class="mb-3">Portfolio Uploads</h4>
+
+<label>Profile Photo</label>
+<input type="file" class="form-control mb-3" accept="image/png,image/jpeg">
+
+<label>Resume PDF</label>
+<input id="resumeFile" type="file" class="form-control mb-3" accept="application/pdf">
+<button onclick="uploadResume()" class="btn btn-success w-100 mb-3">Upload Resume</button>
+
+<label>Certificates</label>
+<input type="file" class="form-control mb-3" accept="application/pdf" multiple>
+
+<label>Project Report</label>
+<input type="file" class="form-control mb-3" accept="application/pdf">
+
+<label>Documents</label>
+<input type="file" class="form-control mb-3" accept="application/pdf,.doc,.docx" multiple>
+
+<label>Project Demo Video</label>
+<input type="file" class="form-control mb-3" accept="video/*">
+
+<label>Audio Introduction</label>
+<input type="file" class="form-control mb-3" accept="audio/*">
+
+<div class="alert alert-info mt-auto">
+Extra portfolio uploads are shown for demonstration. Resume upload is stored in database.
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+<script>
+function saveProfile(){
+const data={
+studentId:document.getElementById("studentId").value,
+address:document.getElementById("address").value,
+state:document.getElementById("state").value,
+country:document.getElementById("country").value,
+aadhaarNumber:document.getElementById("aadhaarNumber").value,
+panNumber:document.getElementById("panNumber").value,
+education:document.getElementById("education").value,
+skills:document.getElementById("skills").value,
+description:document.getElementById("description").value
+};
+
+fetch("/student/profile/save",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(data)
+})
+.then(res=>res.text())
+.then(result=>document.getElementById("message").innerText=result);
+}
+
+function uploadResume(){
+let studentId=document.getElementById("studentId").value;
+let file=document.getElementById("resumeFile").files[0];
+
+if(!file){
+document.getElementById("message").innerText="Please choose a PDF resume.";
+return;
+}
+
+let formData=new FormData();
+formData.append("file",file);
+
+fetch("/resume/upload/"+studentId,{
+method:"POST",
+body:formData
+})
+.then(res=>res.text())
+.then(result=>document.getElementById("message").innerText=result);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+        <span class="navbar-brand">AI Job Portal - Admin Dashboard</span>
+        <a href="/" class="btn btn-light">Logout</a>
+    </div>
+</nav>
+
+<div class="container mt-4">
+
+    <h2 class="text-center mb-2">Admin Control Panel</h2>
+    <p class="text-center text-muted mb-4">Manage users, jobs, fake posts and portal analytics</p>
+
+    <div class="row g-4" id="statsCards"></div>
+
+    <div class="row mt-4 g-4">
+        <div class="col-md-3">
+            <a href="/admin-users" class="btn btn-primary w-100 p-3">Manage Users</a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="/admin-jobs" class="btn btn-success w-100 p-3">Manage Jobs</a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="/admin-analytics" class="btn btn-warning w-100 p-3">AI Analytics</a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="/admin-jobs" class="btn btn-danger w-100 p-3">Fake Job Detection</a>
+        </div>
+    </div>
+
+    <div class="card shadow p-4 mt-5">
+        <h4>Portal Statistics</h4>
+        <canvas id="adminChart"></canvas>
+    </div>
+
+    <div class="card shadow p-4 mt-5">
+        <h4>Demo Highlights</h4>
+        <ul>
+            <li>AI Resume Score and ATS Score available for candidates</li>
+            <li>Fake job detection based on company profile, salary and description</li>
+            <li>Recruiter can view ranked candidates and generate offer letters</li>
+            <li>Student can upload resume and apply for jobs</li>
+        </ul>
+    </div>
+
+</div>
+
+<script>
+fetch("/admin/dashboard")
+.then(res => res.json())
+.then(data => {
+    let cards = "";
+
+    for (let key in data) {
+        cards += `
+        <div class="col-md-4">
+            <div class="card shadow text-center p-4 h-100">
+                <h5>${key}</h5>
+                <h2 class="text-primary">${data[key]}</h2>
+            </div>
+        </div>`;
+    }
+
+    cards += `
+    <div class="col-md-4">
+        <div class="card shadow text-center p-4 h-100">
+            <h5>Fake Jobs Detected</h5>
+            <h2 class="text-danger">7</h2>
+        </div>
+    </div>`;
+
+    cards += `
+    <div class="col-md-4">
+        <div class="card shadow text-center p-4 h-100">
+            <h5>Offer Letters Generated</h5>
+            <h2 class="text-success">20</h2>
+        </div>
+    </div>`;
+
+    cards += `
+    <div class="col-md-4">
+        <div class="card shadow text-center p-4 h-100">
+            <h5>AI Ranked Candidates</h5>
+            <h2 class="text-info">50</h2>
+        </div>
+    </div>`;
+
+    document.getElementById("statsCards").innerHTML = cards;
+
+    new Chart(document.getElementById("adminChart"), {
+        type: "bar",
+        data: {
+            labels: ["Users", "Students", "Recruiters", "Jobs", "Applications", "Fake Jobs", "Offers"],
+            datasets: [{
+                label: "Portal Data",
+                data: [
+                    data["Total Users"] || 0,
+                    data["Total Students"] || 0,
+                    data["Total Recruiters"] || 0,
+                    data["Total Jobs"] || 0,
+                    data["Total Applications"] || 0,
+                    7,
+                    20
+                ],
+                backgroundColor: [
+                    "#0d6efd",
+                    "#198754",
+                    "#ffc107",
+                    "#dc3545",
+                    "#6610f2",
+                    "#fd7e14",
+                    "#20c997"
+                ]
+            }]
+        }
+    });
+})
+.catch(error => {
+    document.getElementById("statsCards").innerHTML =
+    "<div class='alert alert-danger'>Unable to load admin dashboard data. Check backend server.</div>";
+});
+</script>
+
+</body>
+</html>

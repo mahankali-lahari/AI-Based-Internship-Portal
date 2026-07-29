@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Resume Analysis</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-info">
+<div class="container">
+<span class="navbar-brand fw-bold">AI Resume Analysis Report</span>
+<a href="/student-dashboard" class="btn btn-light">Back</a>
+</div>
+</nav>
+
+<div class="container mt-4">
+
+<div class="card shadow p-5">
+
+<h2 class="text-center mb-4">🤖 AI Resume Analyzer</h2>
+<p class="text-center text-muted">Rule-based AI prototype for resume score, ATS score and skill-gap analysis</p>
+
+<div class="row text-center mt-4" id="scoreBox"></div>
+
+<hr>
+
+<div class="row mt-4">
+<div class="col-md-6">
+<h4>Strengths</h4>
+<ul class="list-group">
+<li class="list-group-item">Java Programming</li>
+<li class="list-group-item">Spring Boot Backend</li>
+<li class="list-group-item">MySQL Database</li>
+<li class="list-group-item">HTML, CSS, JavaScript</li>
+<li class="list-group-item">Resume Uploaded Successfully</li>
+</ul>
+</div>
+
+<div class="col-md-6">
+<h4>Missing / Improve Skills</h4>
+<ul class="list-group">
+<li class="list-group-item">React.js</li>
+<li class="list-group-item">Docker Basics</li>
+<li class="list-group-item">AWS / Cloud Deployment</li>
+<li class="list-group-item">Advanced DSA Practice</li>
+<li class="list-group-item">Mock Interview Preparation</li>
+</ul>
+</div>
+</div>
+
+<div class="alert alert-success mt-5">
+<h4>AI Recommendation</h4>
+<p id="suggestion" class="fs-5 fw-bold"></p>
+<p>Your profile is suitable for Java Full Stack Developer, Backend Developer and Software Intern roles.</p>
+</div>
+
+<div class="text-center">
+<a href="/student-dashboard" class="btn btn-primary">Back to Dashboard</a>
+</div>
+
+</div>
+</div>
+
+<script>
+fetch("/ai/resume/1")
+.then(res=>res.json())
+.then(data=>{
+document.getElementById("scoreBox").innerHTML=`
+<div class="col-md-3">
+<div class="card bg-primary text-white p-4">
+<h5>Resume Score</h5>
+<h1>${data.resumeScore}%</h1>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card bg-success text-white p-4">
+<h5>ATS Score</h5>
+<h1>${data.atsScore}%</h1>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card bg-warning p-4">
+<h5>Skill Gap</h5>
+<h1>${data.skillGap}%</h1>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card bg-dark text-white p-4">
+<h5>Job Match</h5>
+<h1>91%</h1>
+</div>
+</div>
+`;
+document.getElementById("suggestion").innerText=data.suggestion;
+});
+</script>
+
+</body>
+</html>
